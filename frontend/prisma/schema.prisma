@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String?
+  email         String    @unique
+  rollNumber    String?   @unique // e.g. "CS2021001"
+  password      String?
+  role          String    @default("CANDIDATE") // ADMIN, EXAMINER, CANDIDATE
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  examSessions  ExamSession[]
+}
+
+model Exam {
+  id                    String    @id @default(uuid())
+  title                 String
+  totalDuration         Int       // In minutes
+  maxViolationsAllowed  Int       @default(3)
+  isPublished           Boolean   @default(false)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  questions             Question[]
+  sessions              ExamSession[]
+  assignments           ExamAssignment[]
+}
+
+model Question {
+  id            String    @id @default(uuid())
+  examId        String
+  questionText  String
+  choiceA       String
+  choiceB       String
+  choiceC       String
+  choiceD       String
+  correctChoice String    // e.g., "A", "B", "C", "D"
+
+  exam          Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+}
+
+model ExamSession {
+  id            String    @id @default(uuid())
+  candidateId   String
+  examId        String
+  startedAt     DateTime?
+  submittedAt   DateTime?
+  status        String    @default("PENDING") // PENDING, ACTIVE, SUBMITTED, FORCE_TERMINATED
+  answers       String?   // JSON string of selected answers
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  candidate     User      @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  exam          Exam      @relation(fields: [examId], references: [id], onDelete: Cascade)
+  violations    ViolationLog[]
+}
+
+model ViolationLog {
+  id            String    @id @default(uuid())
+  examSessionId String
+  type          String    // TAB_SWITCH, FULLSCREEN_EXIT, SHORTCUT_PRESSED, RIGHT_CLICK
+  description   String?
+  timestamp     DateTime  @default(now())
+
+  session       ExamSession @relation(fields: [examSessionId], references: [id], onDelete: Cascade)
+}
+
+model ExamAssignment {
+  id              String   @id @default(uuid())
+  examId          String
+  exam            Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  rollNumberStart String   // e.g. "CS2021001"
+  rollNumberEnd   String   // e.g. "CS2021050"
+  label           String?  // e.g. "Section A"
+  createdAt       DateTime @default(now())
+}

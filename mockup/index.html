@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuardian AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0a0a0a; color: #f5f5f5; font-family: ui-sans-serif, system-ui, sans-serif; }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #737373 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="p-6 flex justify-between items-center border-b border-neutral-800">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-lg shadow-[0_0_15px_rgba(37,99,235,0.5)]">
+                CG
+            </div>
+            <span class="text-2xl font-bold tracking-tight">CodeGuardian AI</span>
+        </div>
+        <nav class="flex gap-6">
+            <a href="#" onclick="showPage('home')" class="text-sm font-medium hover:text-blue-400 transition-colors">Home</a>
+            <a href="#" onclick="showPage('candidate')" class="text-sm font-medium hover:text-blue-400 transition-colors">Candidate Portal</a>
+            <a href="#" onclick="showPage('proctor')" class="text-sm font-medium hover:text-blue-400 transition-colors">Proctor Dashboard</a>
+            <a href="#" class="text-sm font-medium hover:text-blue-400 transition-colors">Admin Panel</a>
+        </nav>
+    </header>
+
+    <!-- Main Landing -->
+    <main id="home-page" class="flex-1 flex flex-col items-center justify-center p-8 text-center">
+        <div class="inline-flex items-center rounded-full border border-neutral-800 bg-neutral-900/80 px-4 py-1.5 text-sm font-medium text-blue-400 mb-8 backdrop-blur">
+            <span class="flex h-2.5 w-2.5 rounded-full bg-blue-500 mr-2 pulse-dot"></span>
+            Enterprise Monitoring Active
+        </div>
+        
+        <h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter mb-6 gradient-text max-w-4xl leading-tight">
+            Secure, AI-Powered<br/>Coding Assessments
+        </h1>
+        
+        <p class="text-lg md:text-xl text-neutral-400 max-w-2xl mb-12 leading-relaxed">
+            Advanced computer vision and behavioral analysis to assist human reviewers in maintaining the integrity of online technical interviews. Powered by NVIDIA NIM.
+        </p>
+
+        <div class="flex gap-4">
+            <button onclick="showPage('candidate')" class="px-8 py-4 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+                Start Assessment
+            </button>
+            <button onclick="showPage('proctor')" class="px-8 py-4 rounded-xl bg-neutral-800 text-white font-bold hover:bg-neutral-700 transition-all border border-neutral-700">
+                Enter Proctor Mode
+            </button>
+        </div>
+    </main>
+
+    <!-- Candidate Page (Hidden by default) -->
+    <main id="candidate-page" class="hidden flex-1 p-8 max-w-6xl mx-auto w-full">
+        <div class="flex justify-between items-center mb-12">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">Candidate Portal</h1>
+                <p class="text-neutral-400">Welcome! Ready for your assessment?</p>
+            </div>
+            <button onclick="showPage('home')" class="px-4 py-2 bg-neutral-800 rounded hover:bg-neutral-700 text-sm">Back to Home</button>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col gap-8">
+                <!-- Pending Assessments -->
+                <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <span class="text-blue-400">📝</span> Pending Assessments
+                    </h2>
+                    <div id="assessments-list" class="space-y-4">
+                        <p class="text-sm text-neutral-500 italic">Loading your assessments...</p>
+                    </div>
+                </div>
+
+                <!-- Past Exams History -->
+                <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl">
+                    <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <span class="text-green-400">🎓</span> Past Exams History
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-neutral-800/30 rounded-xl border border-neutral-800 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-neutral-300 text-md">React.js Frontend Certification</h3>
+                                <p class="text-xs text-neutral-500 mt-1">Completed: Oct 12, 2025</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-green-400">92/100</div>
+                                <div class="text-xs font-bold text-green-500 uppercase tracking-widest bg-green-500/10 inline-block px-2 py-0.5 rounded mt-1">Grade: A+</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-neutral-800/30 rounded-xl border border-neutral-800 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-neutral-300 text-md">Python Data Science Basics</h3>
+                                <p class="text-xs text-neutral-500 mt-1">Completed: Sep 05, 2025</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-yellow-400">75/100</div>
+                                <div class="text-xs font-bold text-yellow-500 uppercase tracking-widest bg-yellow-500/10 inline-block px-2 py-0.5 rounded mt-1">Grade: B</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Check -->
+            <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl h-fit">
+                <h2 class="text-xl font-semibold mb-6">System Check</h2>
+                <ul class="space-y-5">
+                    <li class="flex items-center gap-4 bg-neutral-800/30 p-3 rounded-lg border border-neutral-800">
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <span class="text-neutral-300 font-medium">Webcam (Waiting for permission)</span>
+                    </li>
+                    <li class="flex items-center gap-4 bg-neutral-800/30 p-3 rounded-lg border border-neutral-800">
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="text-neutral-300 font-medium">Internet Connectivity (Stable)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Proctor Page (Hidden by default) -->
+    <main id="proctor-page" class="hidden flex-1 p-8 w-full">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-red-500 mb-1 flex items-center gap-3">
+                    <span class="w-3 h-3 rounded-full bg-red-500 pulse-dot"></span>
+                    Proctoring Control Center
+                </h1>
+                <p class="text-sm text-neutral-400">Live AI Monitoring Engine Active (NVIDIA Vision)</p>
+            </div>
+            <button onclick="showPage('home')" class="px-4 py-2 bg-neutral-800 rounded hover:bg-neutral-700 text-sm">Back to Home</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 h-[600px] max-w-7xl mx-auto">
+            <div class="col-span-1 bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col shadow-xl">
+                <h2 class="text-lg font-bold mb-4 border-b border-neutral-800 pb-3 text-neutral-300">Live Sessions (1)</h2>
+                <div class="p-4 bg-red-950/20 border border-red-900/30 rounded-xl cursor-pointer hover:bg-red-900/40 transition-all">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-red-400">Candidate #4092</h3>
+                        <span class="text-xs font-black px-2.5 py-1 bg-red-600 rounded text-white shadow-[0_0_10px_rgba(220,38,38,0.5)]">RISK: 85%</span>
+                    </div>
+                    <p class="text-xs text-neutral-400 font-medium">Software Engineer (Backend) • 45m elapsed</p>
+                </div>
+            </div>
+
+            <div class="col-span-2 flex flex-col gap-6">
+                <div class="flex-1 bg-black border border-neutral-800 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop')] bg-cover bg-center opacity-40 mix-blend-luminosity"></div>
+                    
+                    <div class="absolute top-4 left-4 bg-neutral-900/90 backdrop-blur px-4 py-2 rounded-lg text-xs border border-neutral-700 font-bold tracking-wider flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></div>
+                        CAM: Candidate #4092
+                    </div>
+
+                    <!-- Simulated Bounding Box for "Phone Detected" -->
+                    <div class="absolute bottom-20 left-1/4 w-32 h-48 border-2 border-red-500 rounded bg-red-500/10 flex items-end p-1">
+                        <span class="text-[10px] font-bold text-red-500 bg-black/50 px-1 rounded">Phone (81%)</span>
+                    </div>
+                </div>
+
+                <div class="h-64 bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-sm font-bold text-neutral-400 uppercase tracking-widest mb-4">AI Incident Timeline</h3>
+                    <div class="space-y-4 overflow-y-auto">
+                        <div class="flex items-start gap-5 text-sm border-l-2 border-red-500 pl-4 bg-red-950/10 p-2 rounded-r-lg">
+                            <span class="text-neutral-500 w-16 font-mono text-xs mt-0.5">10:32:20</span>
+                            <span class="text-red-400 font-bold">Multiple Faces Detected</span>
+                            <span class="text-neutral-400 bg-neutral-800 px-2 py-0.5 rounded text-xs ml-auto">94%</span>
+                        </div>
+                        <div class="flex items-start gap-5 text-sm border-l-2 border-orange-500 pl-4 bg-orange-950/10 p-2 rounded-r-lg">
+                            <span class="text-neutral-500 w-16 font-mono text-xs mt-0.5">10:31:24</span>
+                            <span class="text-orange-400 font-bold">Phone Detected</span>
+                            <span class="text-neutral-400 bg-neutral-800 px-2 py-0.5 rounded text-xs ml-auto">81%</span>
+                        </div>
+                        <div class="flex items-start gap-5 text-sm border-l-2 border-yellow-500 pl-4 p-2">
+                            <span class="text-neutral-500 w-16 font-mono text-xs mt-0.5">10:25:10</span>
+                            <span class="text-yellow-400 font-bold">Looking Away</span>
+                            <span class="text-neutral-400 bg-neutral-800 px-2 py-0.5 rounded text-xs ml-auto">75%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- HTML Course Page (Hidden by default) -->
+    <main id="html-course-page" class="hidden flex-1 p-8 max-w-5xl mx-auto w-full">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold mb-2 text-blue-400">HTML Fundamentals Assessment</h1>
+                <p class="text-neutral-400">Study Guide & Reference Material</p>
+            </div>
+            <button onclick="showPage('candidate')" class="px-4 py-2 bg-neutral-800 rounded hover:bg-neutral-700 text-sm">Back to Portal</button>
+        </div>
+
+        <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-xl prose prose-invert prose-blue max-w-none h-[70vh] overflow-y-auto">
+            <h2>1. What is HTML?</h2>
+            <p>HTML stands for HyperText Markup Language. It is the standard language used to create web pages. HTML defines the structure of a webpage using elements (tags). HTML is not a programming language; it is a markup language.</p>
+
+            <h2>2. Basic HTML Structure</h2>
+            <pre class="bg-black p-4 rounded-lg text-sm text-green-400 overflow-x-auto"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My First Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to HTML&lt;/h1&gt;
+    &lt;p&gt;This is my first webpage.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <table class="w-full text-left mt-4 border-collapse">
+                <tr class="border-b border-neutral-700"><th class="p-2">Tag</th><th class="p-2">Purpose</th></tr>
+                <tr class="border-b border-neutral-800"><td class="p-2 font-mono">&lt;!DOCTYPE html&gt;</td><td class="p-2">Declares HTML5 document</td></tr>
+                <tr class="border-b border-neutral-800"><td class="p-2 font-mono">&lt;html&gt;</td><td class="p-2">Root element</td></tr>
+                <tr class="border-b border-neutral-800"><td class="p-2 font-mono">&lt;head&gt;</td><td class="p-2">Contains metadata</td></tr>
+                <tr class="border-b border-neutral-800"><td class="p-2 font-mono">&lt;title&gt;</td><td class="p-2">Displays page title in browser tab</td></tr>
+                <tr><td class="p-2 font-mono">&lt;body&gt;</td><td class="p-2">Contains visible webpage content</td></tr>
+            </table>
+
+            <h2>3. HTML Elements</h2>
+            <p>An HTML element consists of: <code>&lt;tagname&gt;Content&lt;/tagname&gt;</code></p>
+
+            <h2>4. HTML Tags</h2>
+            <p><strong>Heading Tags:</strong> &lt;h1&gt; to &lt;h6&gt;</p>
+            <p><strong>Paragraph:</strong> &lt;p&gt;</p>
+            <p><strong>Line Break:</strong> &lt;br&gt; &nbsp; | &nbsp; <strong>Horizontal Line:</strong> &lt;hr&gt;</p>
+
+            <h2>5. Text Formatting Tags</h2>
+            <ul class="grid grid-cols-2 gap-2 text-sm">
+                <li><code>&lt;b&gt;</code> Bold</li>
+                <li><code>&lt;strong&gt;</code> Important text</li>
+                <li><code>&lt;i&gt;</code> Italic</li>
+                <li><code>&lt;em&gt;</code> Emphasized text</li>
+                <li><code>&lt;u&gt;</code> Underline</li>
+                <li><code>&lt;mark&gt;</code> Highlight</li>
+                <li><code>&lt;sub&gt;</code> Subscript (H<sub>2</sub>O)</li>
+                <li><code>&lt;sup&gt;</code> Superscript (10<sup>2</sup>)</li>
+            </ul>
+
+            <h2>6. HTML Attributes</h2>
+            <p>Attributes provide extra information about an element. Syntax: <code>&lt;tag attribute="value"&gt;</code></p>
+            <p>Example: <code>&lt;a href="https://google.com"&gt;Google&lt;/a&gt;</code></p>
+
+            <h2>7. HTML Links</h2>
+            <p><code>&lt;a href="https://google.com" target="_blank"&gt;Open in new tab&lt;/a&gt;</code></p>
+
+            <h2>8. HTML Images</h2>
+            <pre class="bg-black p-4 rounded-lg text-sm text-green-400"><code>&lt;img src="flower.jpg" alt="Flower" width="300" height="200"&gt;</code></pre>
+
+            <h2>9. HTML Lists</h2>
+            <div class="grid grid-cols-3 gap-4">
+                <div><strong>Ordered List</strong><br/>&lt;ol&gt;<br/>&nbsp;&nbsp;&lt;li&gt;Apple&lt;/li&gt;<br/>&lt;/ol&gt;</div>
+                <div><strong>Unordered List</strong><br/>&lt;ul&gt;<br/>&nbsp;&nbsp;&lt;li&gt;Tea&lt;/li&gt;<br/>&lt;/ul&gt;</div>
+                <div><strong>Description List</strong><br/>&lt;dl&gt;<br/>&nbsp;&nbsp;&lt;dt&gt;HTML&lt;/dt&gt;<br/>&lt;/dl&gt;</div>
+            </div>
+
+            <h2>10. HTML Tables</h2>
+            <pre class="bg-black p-4 rounded-lg text-sm text-green-400"><code>&lt;table border="1"&gt;
+    &lt;tr&gt; &lt;th&gt;Name&lt;/th&gt; &lt;th&gt;Age&lt;/th&gt; &lt;/tr&gt;
+    &lt;tr&gt; &lt;td&gt;Hari&lt;/td&gt; &lt;td&gt;19&lt;/td&gt; &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <h2>11. HTML Forms & Input Types</h2>
+            <p>Input types: text, password, email, number, date, radio, checkbox, file, submit, reset, button.</p>
+            <pre class="bg-black p-4 rounded-lg text-sm text-green-400"><code>&lt;form&gt;
+    &lt;label&gt;Name&lt;/label&gt; &lt;input type="text"&gt;
+    &lt;input type="submit"&gt;
+&lt;/form&gt;</code></pre>
+
+            <h2>15. Div and Span</h2>
+            <p><strong>Div:</strong> Block-level element. Takes full width.</p>
+            <p><strong>Span:</strong> Inline element. Takes only required width.</p>
+
+            <h2>16. Semantic HTML Tags</h2>
+            <p>&lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, &lt;footer&gt;</p>
+
+            <h2>20. HTML vs HTML5</h2>
+            <p>HTML5 supports audio/video natively, has semantic tags, new input types, and local storage support.</p>
+
+            <div class="mt-12 pt-8 border-t border-neutral-800 flex justify-between items-center">
+                <span class="text-sm text-neutral-500">End of Assessment Reference</span>
+                <button onclick="showPage('html-exam')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg shadow-lg font-bold transition-all flex items-center gap-2">
+                    Begin Exam (45 Mins) <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- HTML Exam Page (Hidden by default) -->
+    <main id="html-exam-page" class="hidden flex-1 p-8 max-w-5xl mx-auto w-full">
+        <div class="flex justify-between items-center mb-8 border-b border-neutral-800 pb-4">
+            <div>
+                <h1 class="text-3xl font-bold mb-1 text-red-400">Live Examination: HTML Fundamentals</h1>
+                <p class="text-sm text-neutral-400 font-mono flex items-center gap-2">
+                    <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+                    AI Proctoring Active • Candidate #4092
+                </p>
+            </div>
+            <div class="text-right">
+                <div class="text-2xl font-mono font-bold text-yellow-400">45:00</div>
+                <div class="text-xs text-neutral-500 uppercase tracking-widest">Time Remaining</div>
+            </div>
+        </div>
+
+        <form class="space-y-12 pb-24" onsubmit="event.preventDefault(); alert('Submitting Exam to NVIDIA API for grading...'); showPage('candidate');">
+            
+            <!-- SECTION A -->
+            <section class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-lg">
+                <h2 class="text-xl font-bold mb-6 text-blue-400 border-b border-neutral-800 pb-2">SECTION A – Multiple Choice Questions (5 Marks)</h2>
+                
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="bg-neutral-800/30 p-4 rounded-xl border border-neutral-800">
+                        <p class="font-medium mb-3">1. Which of the following is the correct HTML5 declaration?</p>
+                        <div class="space-y-2 text-sm text-neutral-300">
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q1" value="a" class="accent-blue-500"> a) &lt;doctype html&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q1" value="b" class="accent-blue-500"> b) &lt;!DOCTYPE html&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q1" value="c" class="accent-blue-500"> c) &lt;DOCTYPE HTML5&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q1" value="d" class="accent-blue-500"> d) &lt;!doctype html5&gt;</label>
+                        </div>
+                    </div>
+                    
+                    <!-- Q2 -->
+                    <div class="bg-neutral-800/30 p-4 rounded-xl border border-neutral-800">
+                        <p class="font-medium mb-3">2. Which HTML element is strictly used as an inline element?</p>
+                        <div class="space-y-2 text-sm text-neutral-300">
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q2" value="a" class="accent-blue-500"> a) &lt;div&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q2" value="b" class="accent-blue-500"> b) &lt;p&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q2" value="c" class="accent-blue-500"> c) &lt;span&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q2" value="d" class="accent-blue-500"> d) &lt;section&gt;</label>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-neutral-800/30 p-4 rounded-xl border border-neutral-800">
+                        <p class="font-medium mb-3">3. What is the correct HTML tag for inserting a line break?</p>
+                        <div class="space-y-2 text-sm text-neutral-300">
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q3" value="a" class="accent-blue-500"> a) &lt;lb&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q3" value="b" class="accent-blue-500"> b) &lt;br&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q3" value="c" class="accent-blue-500"> c) &lt;break&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q3" value="d" class="accent-blue-500"> d) &lt;tr&gt;</label>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-neutral-800/30 p-4 rounded-xl border border-neutral-800">
+                        <p class="font-medium mb-3">4. Which attribute specifies an alternate text for an image?</p>
+                        <div class="space-y-2 text-sm text-neutral-300">
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q4" value="a" class="accent-blue-500"> a) title</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q4" value="b" class="accent-blue-500"> b) src</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q4" value="c" class="accent-blue-500"> c) longdesc</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q4" value="d" class="accent-blue-500"> d) alt</label>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="bg-neutral-800/30 p-4 rounded-xl border border-neutral-800">
+                        <p class="font-medium mb-3">5. Which of the following is a semantic HTML5 tag?</p>
+                        <div class="space-y-2 text-sm text-neutral-300">
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q5" value="a" class="accent-blue-500"> a) &lt;div&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q5" value="b" class="accent-blue-500"> b) &lt;article&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q5" value="c" class="accent-blue-500"> c) &lt;span&gt;</label>
+                            <label class="flex items-center gap-3 p-2 hover:bg-neutral-800 rounded cursor-pointer"><input type="radio" name="q5" value="d" class="accent-blue-500"> d) &lt;b&gt;</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION B -->
+            <section class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-lg">
+                <h2 class="text-xl font-bold mb-6 text-blue-400 border-b border-neutral-800 pb-2">SECTION B – Short Answer Questions (10 Marks)</h2>
+                
+                <div class="space-y-6">
+                    <div class="flex flex-col gap-2">
+                        <label class="font-medium">6. Define HTML. Is it a programming language? Justify your answer.</label>
+                        <textarea class="w-full bg-black border border-neutral-700 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none transition-colors h-24 resize-y"></textarea>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-medium">7. Differentiate between &lt;ol&gt; and &lt;ul&gt; tags with their syntax.</label>
+                        <textarea class="w-full bg-black border border-neutral-700 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none transition-colors h-24 resize-y"></textarea>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-medium">8. Explain the difference between block-level and inline elements with one example of each.</label>
+                        <textarea class="w-full bg-black border border-neutral-700 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none transition-colors h-24 resize-y"></textarea>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-medium">9. What are HTML Entities? Give the entity code for the greater-than (>) symbol and the copyright (©) symbol.</label>
+                        <textarea class="w-full bg-black border border-neutral-700 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none transition-colors h-24 resize-y"></textarea>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label class="font-medium">10. List two advantages and two disadvantages of using HTML.</label>
+                        <textarea class="w-full bg-black border border-neutral-700 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none transition-colors h-24 resize-y"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION C -->
+            <section class="bg-neutral-900 border border-neutral-800 rounded-2xl p-8 shadow-lg">
+                <h2 class="text-xl font-bold mb-6 text-blue-400 border-b border-neutral-800 pb-2">SECTION C – Programming Questions (15 Marks)</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex flex-col gap-3">
+                        <label class="font-medium">
+                            11. Create a basic HTML5 webpage that contains:
+                            <ul class="list-disc ml-5 text-sm text-neutral-400 mt-1 font-normal">
+                                <li>A title "University Registration".</li>
+                                <li>A main heading "Student Portal".</li>
+                                <li>A paragraph explaining the portal.</li>
+                                <li>An image named "logo.png" with a width of 200px and height of 100px.</li>
+                            </ul>
+                        </label>
+                        <div class="relative">
+                            <div class="absolute top-2 right-4 text-xs font-mono text-neutral-600 uppercase">Code Editor</div>
+                            <textarea class="w-full bg-[#0d1117] border border-neutral-700 rounded-lg p-4 pt-8 text-sm font-mono text-green-400 focus:border-blue-500 focus:outline-none transition-colors h-48 resize-y" spellcheck="false" placeholder="<!-- Write your HTML code here -->"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <label class="font-medium">
+                            12. Write the HTML code to create a table with two columns (Subject, Marks) and two data rows (Math: 95, Science: 88). Include a border of 1.
+                        </label>
+                        <div class="relative">
+                            <div class="absolute top-2 right-4 text-xs font-mono text-neutral-600 uppercase">Code Editor</div>
+                            <textarea class="w-full bg-[#0d1117] border border-neutral-700 rounded-lg p-4 pt-8 text-sm font-mono text-green-400 focus:border-blue-500 focus:outline-none transition-colors h-48 resize-y" spellcheck="false" placeholder="<!-- Write your HTML code here -->"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-3">
+                        <label class="font-medium">
+                            13. Create an HTML form with: First Name (text), Email Address (email), Password (password), and a Register submit button. Wrap it inside a semantic HTML5 main tag.
+                        </label>
+                        <div class="relative">
+                            <div class="absolute top-2 right-4 text-xs font-mono text-neutral-600 uppercase">Code Editor</div>
+                            <textarea class="w-full bg-[#0d1117] border border-neutral-700 rounded-lg p-4 pt-8 text-sm font-mono text-green-400 focus:border-blue-500 focus:outline-none transition-colors h-48 resize-y" spellcheck="false" placeholder="<!-- Write your HTML code here -->"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Panel -->
+            <div class="fixed bottom-0 left-0 w-full bg-neutral-900 border-t border-neutral-800 p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] z-50">
+                <div class="max-w-5xl mx-auto flex justify-between items-center">
+                    <div class="text-sm">
+                        <span class="text-neutral-400">Status: </span><span class="text-green-500 font-bold">Connected to Server</span>
+                    </div>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg shadow-lg font-bold text-lg transition-all animate-bounce">
+                        Submit Exam to AI Evaluator
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <script>
+        async function fetchAssessments() {
+            try {
+                const response = await fetch('http://localhost:5001/api/candidate/assessments');
+                const result = await response.json();
+                
+                const listEl = document.getElementById('assessments-list');
+                listEl.innerHTML = '';
+
+                if (result.success && result.data.length > 0) {
+                    result.data.forEach(assessment => {
+                        let buttonAction = "alert('Assessment module loading...')";
+                        if (assessment._id === "course_html_101") {
+                            buttonAction = "showPage('html-course')";
+                        }
+
+                        const html = `
+                            <div class="p-5 bg-neutral-800/50 rounded-xl flex justify-between items-center border border-neutral-700 hover:border-neutral-500 transition-colors cursor-pointer mb-3">
+                                <div>
+                                    <h3 class="font-bold text-blue-400 text-lg mb-1">${assessment.title}</h3>
+                                    <p class="text-sm text-neutral-400">Duration: ${assessment.durationMinutes} Mins • ${assessment.questionCount} Questions</p>
+                                </div>
+                                <button onclick="${buttonAction}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg shadow-lg font-medium transition-all">Start Test</button>
+                            </div>
+                        `;
+                        listEl.innerHTML += html;
+                    });
+                } else {
+                    listEl.innerHTML = '<p class="text-neutral-500">No pending assessments found.</p>';
+                }
+            } catch (error) {
+                document.getElementById('assessments-list').innerHTML = 
+                    `<p class="text-red-500">Failed to load assessments from server. Is the backend running on port 5001?</p>`;
+                console.error(error);
+            }
+        }
+
+        function showPage(pageId) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('candidate-page').classList.add('hidden');
+            document.getElementById('proctor-page').classList.add('hidden');
+            document.getElementById('html-course-page').classList.add('hidden');
+            document.getElementById('html-exam-page').classList.add('hidden');
+            
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+
+            if (pageId === 'candidate') {
+                fetchAssessments();
+            }
+            if (pageId === 'html-exam') {
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+</body>
+</html>
